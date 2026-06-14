@@ -6,17 +6,23 @@ const API = "http://localhost:5000/notes";
 
 function App() {
   const [notes, setNotes] = useState([]);
+
   const [editingNote, setEditingNote] = useState(null);
+
   const [selectedNote, setSelectedNote] = useState(null);
 
 function selectNote(note){
+
     setSelectedNote(note);
   }
 
 
 async function fetchNotes() {
+
     const res = await fetch(API);
+
     const data = await res.json();
+
     if(!Array.isArray(data)) {
       console.log("no data here" );
       
@@ -32,23 +38,32 @@ useEffect(() => {
 }, []);
 
 async function addNote(note) {
-    await fetch(API, {
+
+    await fetch(API,
+    {
       method: "POST",
+
       headers: {
         "Content-Type": "application/json",
       },
+
       body: JSON.stringify(note),
-    });
+    }
+    );
 
     fetchNotes();
 }
 
 async function updateNote(note){
-    await fetch(`${API}/${note.id}`, {
+
+    await fetch(`${API}/${note.id}`, 
+    {
       method: "PUT",
+
       headers: {
         "Content-Type": "application/json",
       },
+
       body: JSON.stringify(note),
     });
 
@@ -60,9 +75,11 @@ async function updateNote(note){
 
 
 async function deleteNote(id) {
-    await fetch(`${API}/${id}`, {
+    await fetch(`${API}/${id}`, 
+    {
       method: "DELETE",
     });
+
     setSelectedNote(null);
     fetchNotes();
 }
@@ -77,6 +94,8 @@ return (
         onUpdate={updateNote}
       />
 
+{/* showing the NoteList Component if we have notes and hiding it when user selects any particular note to edit or delete or see  */}
+
 {
   notes && !selectedNote && (<NoteList
         notes={notes}
@@ -87,6 +106,7 @@ return (
       />)
 }
 
+{/* if user select any note -- showing that note only with edit and delete option  */}
 {
   selectedNote && (
     <>
