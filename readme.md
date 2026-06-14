@@ -3,6 +3,7 @@
 | Method | Endpoint     | Description       |
 | ------ | ------------ | ----------------- |
 | GET    | `/notes`     | Get all notes     |
+| GET    | `/notes/:id`     | Get one note     |
 | POST   | `/notes`     | Create a new note |
 | PUT    | `/notes/:id` | Update a note     |
 | DELETE | `/notes/:id` | Delete a note     |
